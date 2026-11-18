@@ -29,7 +29,8 @@ centroids_scaled = kmeans.cluster_centers_
 centroids_original = scaler.inverse_transform(centroids_scaled)
 centroids_df = pd.DataFrame(centroids_original, columns=column_names)
 
-fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+fig, axes = plt.subplots(3, 2, figsize=(10, 15))
+
 
 for (feat1, feat2), ax in zip(pairs, axes.ravel()):
     ax.scatter(df[feat1], df[feat2], c=clusters)
@@ -37,6 +38,7 @@ for (feat1, feat2), ax in zip(pairs, axes.ravel()):
 
     ax.set_xlabel(f'{names_dict[feat1]} [cm]')
     ax.set_ylabel(f'{names_dict[feat2]} [cm]')
+    ax.set_title(f"Podział na grupy dla\n {names_dict[feat1]} vs {names_dict[feat2]}")
 
 plt.tight_layout()
 plt.savefig('wykres_3k')
@@ -55,6 +57,7 @@ for k in range(2, 11):
     print(f"k = {k}, Liczba iteracji: {iterations}, WCSS: {wcss:.4f}")
 
 plt.figure()
+plt.title("Wartości WCSS w zależości od liczby klastrów")
 plt.plot(range(2, 11), wcss_values)
 plt.grid(True)
 plt.xlabel('Liczba klastrów k')
